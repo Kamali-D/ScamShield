@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ScamShield Dashboard</title><link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+</head>
+<body data-protected="true">
+<main class="shell">
+  <header class="topbar"><div><div class="brand">SCAM<span>SHIELD</span></div><div class="small muted">UPI & digital scam awareness</div></div><div class="actions"><span class="small muted" id="userName">Welcome</span><button class="btn secondary" id="logoutButton" type="button">Logout</button></div></header>
+  <section class="card">
+    <h1 style="margin:0 0 8px">Security awareness dashboard</h1>
+    <p class="muted">Check WhatsApp messages, SMS, UPI IDs, email messages and QR codes.</p>
+    <div class="tabs"><button class="tab active" data-tab="messagePanel" type="button">Message / ID scanner</button><button class="tab" data-tab="qrPanel" type="button">QR scanner</button></div>
+    <section id="messagePanel">
+      <h2 class="section-title">Analyze a message or identifier</h2>
+      <form id="analyzerForm">
+        <div class="field"><label for="analysisType">What are you checking?</label>
+          <select id="analysisType" class="select-control"><option value="whatsapp">WhatsApp message</option><option value="sms">SMS message</option><option value="email">Email message</option><option value="upi">UPI ID</option><option value="auto">Auto-detect</option></select>
+        </div>
+        <div class="field"><label for="analysisInput">Paste the message, email content or UPI ID</label><textarea id="analysisInput" rows="6" placeholder="Paste the complete message or enter a UPI ID (example: name@bank)..." required></textarea></div>
+        <button class="btn" type="submit">Analyze now</button>
+      </form>
+      <div id="analysisResult" aria-live="polite"></div>
+    </section>
+    <section id="qrPanel" hidden>
+      <h2 class="section-title">Upload a QR code image</h2><p class="muted small">Choose a QR screenshot or photo. The code is decoded in your browser; links are not opened.</p>
+      <div class="upload"><strong>Upload QR image</strong><p class="small muted">Click below to choose a QR screenshot or photo.</p><input id="qrFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button class="btn" type="button" id="chooseQrBtn">Choose QR image</button><img id="qrPreview" class="preview" alt="Selected QR preview"><p class="small muted" id="qrStatus" aria-live="polite">No image selected yet.</p></div>
+      <canvas id="qrCanvas" hidden></canvas><div id="qrResult" aria-live="polite"></div>
+    </section>
+  </section>
+  <section class="card" style="margin-top:18px"><div class="topbar" style="margin:0"><div><h2 class="section-title">Recent checks</h2><p class="small muted">Stored in this browser only.</p></div><button class="btn secondary" id="clearHistory" type="button">Clear history</button></div><div id="historyList" class="muted small">No checks yet.</div></section>
+  <p class="footer-note">Important: ScamShield provides educational warning indicators, not official fraud verification. A low score does not prove something is genuine. Never share OTP, password or UPI PIN. Never enter a UPI PIN to receive money. Confirm the recipient and payment details in your official UPI/bank app before paying.</p>
+</main>
+<script src="auth.js"></script><script src="app.js"></script>
+</body></html>
